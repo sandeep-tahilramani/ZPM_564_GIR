@@ -1,0 +1,73 @@
+<edmx:Edmx xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx" Version="4.0">
+	<edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:Reference Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/></edmx:Reference>
+	<edmx:Reference
+		Uri="../../catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/></edmx:Reference>
+	<edmx:Reference Uri="../../../sap/zc_pm_564_gir3_cds/$metadata"><edmx:Include Namespace="ZC_PM_564_GIR3_CDS" Alias="SAP"/></edmx:Reference>
+	<edmx:DataServices>
+		<Schema xmlns="http://docs.oasis-open.org/odata/ns/edm" Namespace="zc_pm_564_gir3_cds_van.v1">
+			<Annotations Target="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type/orderNumber"><Annotation Term="Common.SemanticObject" String="ziw33"/></Annotations>
+			<Annotations Target="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type/functionalLocation"><Annotation Term="Common.SemanticObject" String="zil03"/></Annotations>
+			<Annotations Target="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type/equipmentNumber"><Annotation Term="Common.SemanticObject" String="zie03"/></Annotations>
+			<Annotations Target="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type">
+				<Annotation Term="UI.LineItem">
+					<Collection>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="plant"/></Record>
+						<Record Type="UI.DataFieldWithIntentBasedNavigation"><PropertyValue Property="SemanticObject" String="ziw33"/><PropertyValue Property="Action" String="display"/><PropertyValue Property="Value" Path="orderNumber"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="orderDescription"/></Record>
+						<Record Type="UI.DataFieldWithIntentBasedNavigation"><PropertyValue Property="SemanticObject" String="zil03"/><PropertyValue Property="Action" String="display"/><PropertyValue Property="Value" Path="functionalLocation"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="functionalLocationDesc"/></Record>
+						<Record Type="UI.DataFieldWithIntentBasedNavigation"><PropertyValue Property="SemanticObject" String="zie03"/><PropertyValue Property="Action" String="display"/><PropertyValue Property="Value" Path="equipmentNumber"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="equipmentDescription"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="material"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="materialDescription"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="issuedQty"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="returnedQty"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="personIssuedFullName"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="personReturnedFullName"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="issuedDate"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="returnedDate"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="issuedValue"/></Record>
+						<Record Type="UI.DataField"><PropertyValue Property="Value" Path="returnedValue"/></Record>
+					</Collection>
+				</Annotation>
+				<Annotation Term="UI.SelectionFields">
+					<Collection>
+						<PropertyPath>plant</PropertyPath>
+						<PropertyPath>orderNumber</PropertyPath>
+						<PropertyPath>functionalLocation</PropertyPath>
+						<PropertyPath>equipmentNumber</PropertyPath>
+						<PropertyPath>personIssuedFullName</PropertyPath>
+						<PropertyPath>personReturnedFullName</PropertyPath>
+						<PropertyPath>issuedDate</PropertyPath>
+						<PropertyPath>returnedDate</PropertyPath>
+						<PropertyPath>material</PropertyPath>
+					</Collection>
+				</Annotation>
+				<Annotation Term="Communication.Contact">
+					<Record>
+						<PropertyValue Property="email">
+							<Collection>
+								<Record><PropertyValue Property="address" Path="personIssuedEMail"/></Record>
+								<Record><PropertyValue Property="address" Path="personReturnedEMail"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations Target="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR4Type/persnumber"><Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Hidden"/><Annotation Term="UI.Hidden"/></Annotations>
+			<Annotations Target="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR4Type/addrnumber"><Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Hidden"/><Annotation Term="UI.Hidden"/></Annotations>
+			<Annotations Target="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR4Type">
+				<Annotation Term="Communication.Contact">
+					<Record>
+						<PropertyValue Property="email">
+							<Collection>
+								<Record><PropertyValue Property="address" Path="email"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+		</Schema>
+	</edmx:DataServices>
+</edmx:Edmx>

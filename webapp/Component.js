@@ -1,0 +1,1 @@
+sap.ui.define(["sap/suite/ui/generic/template/lib/AppComponent"],function(e){return e.extend("com.chobani.pm.zpm_564_gir.Component",{metadata:{manifest:"json"}})});

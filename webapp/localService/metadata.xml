@@ -1,0 +1,159 @@
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx"
+	xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData" Version="1.0">
+	<edmx:Reference xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx"
+		Uri="https://sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='S4H')/$value"><edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/></edmx:Reference>
+	<edmx:DataServices m:DataServiceVersion="2.0">
+		<Schema xmlns="http://schemas.microsoft.com/ado/2008/09/edm" Namespace="ZC_PM_564_GIR3_CDS" xml:lang="en" sap:schema-version="1">
+			<EntityType Name="ZC_PM_564_GIR3Type" sap:label="PM - 564 - Goods Issue Report" sap:content-version="1">
+				<Key><PropertyRef Name="materialDocumentNumber"/><PropertyRef Name="materialdocumentYear"/><PropertyRef Name="materialDocumentItem"/></Key><Property Name="materialDocumentNumber" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase"
+					sap:label="Material Dcoument" sap:quickinfo="Number of Material Document"/><Property Name="materialdocumentYear" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="NonNegative"
+					sap:label="Document year" sap:quickinfo="Material Document Year"/><Property Name="materialDocumentItem" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="NonNegative"
+					sap:label="Document Item" sap:quickinfo="Item in Material Document"/><Property Name="plant" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:filter-restriction="single-value"
+					sap:required-in-filter="true" sap:label="Plant" sap:value-list="standard"/><Property Name="orderNumber" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:filter-restriction="multi-value"
+					sap:label="Order #" sap:quickinfo="Order Number" sap:value-list="standard"/><Property Name="orderDescription" Type="Edm.String" MaxLength="40" sap:label="Order Text" sap:quickinfo="Description"/><Property Name="location" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Location"
+					sap:quickinfo="Location and account assignment for technical object"/><Property Name="functionalLocation" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:filter-restriction="multi-value"
+					sap:label="Functional Location"/><Property Name="functionalLocationDesc" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Location Description"
+					sap:quickinfo="Description of functional location in capital letters"/><Property Name="equipmentNumber" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:filter-restriction="multi-value"
+					sap:label="Equipment" sap:quickinfo="Equipment Number" sap:value-list="standard"/><Property Name="equipmentDescription" Type="Edm.String" MaxLength="40" sap:label="Equipment Description"
+					sap:quickinfo="Description of technical object"/><Property Name="material" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:filter-restriction="multi-value"
+					sap:label="Material" sap:quickinfo="Material Number" sap:value-list="standard"/><Property Name="materialDescription" Type="Edm.String" MaxLength="40" sap:label="Material Description" sap:quickinfo="Material description"/><Property Name="movementtType" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Movement Type"
+					sap:quickinfo="Movement type (inventory management)"/><Property Name="issuedQty" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Issued Qty" sap:quickinfo="Quantity"/><Property Name="returnedQty" Type="Edm.Decimal" Precision="13" Scale="3" sap:label="Returned Qty" sap:quickinfo="Quantity"/><Property Name="personIssued" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Person Issued"
+					sap:quickinfo="User Name"/><Property Name="personIssuedFullName" Type="Edm.String" MaxLength="81" sap:display-format="UpperCase" sap:filter-restriction="multi-value"
+					sap:label="Person Issued Full Name" sap:value-list="standard"/><Property Name="personIssuedEMail" Type="Edm.String" MaxLength="241" sap:display-format="UpperCase" sap:label="Person Issued - EMail"/><Property Name="personReturned" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Person Returned"
+					sap:quickinfo="User Name"/><Property Name="personReturnedFullName" Type="Edm.String" MaxLength="81" sap:display-format="UpperCase" sap:filter-restriction="multi-value"
+					sap:label="Person Returned Full Name" sap:value-list="standard"/><Property Name="personReturnedEMail" Type="Edm.String" MaxLength="241" sap:display-format="UpperCase" sap:label="Person Returned - EMail"/><Property Name="issuedDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Issued Date"
+					sap:quickinfo="Date on which the record was created"/><Property Name="returnedDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Returned Date"
+					sap:quickinfo="Date on which the record was created"/><Property Name="issuedValue" Type="Edm.Decimal" Precision="14" Scale="3" sap:label="Issued Value" sap:quickinfo="Amount in local currency"/><Property Name="returnedValue" Type="Edm.Decimal" Precision="14" Scale="3" sap:label="Returned Value"
+					sap:quickinfo="Amount in local currency"/><NavigationProperty Name="to_equipDesc" Relationship="ZC_PM_564_GIR3_CDS.assoc_DD94383D85A7FD05147EC6BA438F3D21"
+					FromRole="FromRole_assoc_DD94383D85A7FD05147EC6BA438F3D21" ToRole="ToRole_assoc_DD94383D85A7FD05147EC6BA438F3D21"/><NavigationProperty Name="to_materialVH" Relationship="ZC_PM_564_GIR3_CDS.assoc_B710B6592FFFC589A4D833A1F7A409EA"
+					FromRole="FromRole_assoc_B710B6592FFFC589A4D833A1F7A409EA" ToRole="ToRole_assoc_B710B6592FFFC589A4D833A1F7A409EA"/><NavigationProperty Name="to_orderVH" Relationship="ZC_PM_564_GIR3_CDS.assoc_CBCCD646E90BCB6844E4D87178AA92B9"
+					FromRole="FromRole_assoc_CBCCD646E90BCB6844E4D87178AA92B9" ToRole="ToRole_assoc_CBCCD646E90BCB6844E4D87178AA92B9"/><NavigationProperty Name="to_personIssuedVH" Relationship="ZC_PM_564_GIR3_CDS.assoc_FBBD5ABC5C7B68AB2947DDBCA5B75994"
+					FromRole="FromRole_assoc_FBBD5ABC5C7B68AB2947DDBCA5B75994" ToRole="ToRole_assoc_FBBD5ABC5C7B68AB2947DDBCA5B75994"/><NavigationProperty Name="to_personReturnedVH" Relationship="ZC_PM_564_GIR3_CDS.assoc_7F020A48CBBE2CE6B17E2F1D55FF15EC"
+					FromRole="FromRole_assoc_7F020A48CBBE2CE6B17E2F1D55FF15EC" ToRole="ToRole_assoc_7F020A48CBBE2CE6B17E2F1D55FF15EC"/><NavigationProperty Name="to_plantVH" Relationship="ZC_PM_564_GIR3_CDS.assoc_6B20A38DBFCBA284AFEB4DD38EB583E9"
+					FromRole="FromRole_assoc_6B20A38DBFCBA284AFEB4DD38EB583E9" ToRole="ToRole_assoc_6B20A38DBFCBA284AFEB4DD38EB583E9"/></EntityType>
+			<EntityType Name="ZI_PM_564_GIR4Type" sap:label="PM - 564 - Goods Issue Report" sap:content-version="1">
+				<Key><PropertyRef Name="bname"/></Key><Property Name="bname" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:label="User Name"
+					sap:quickinfo="User Name in User Master Record"/><Property Name="persnumber" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Person Number"
+					sap:quickinfo="Person number"/><Property Name="addrnumber" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:label="Address Number"
+					sap:quickinfo="Address number"/><Property Name="firstname" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="First Name"/><Property Name="lastname" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Last Name"/><Property Name="fullName" Type="Edm.String" MaxLength="81" sap:display-format="UpperCase" sap:label="Full Name"/><Property Name="email" Type="Edm.String" MaxLength="241" sap:display-format="UpperCase" sap:label="EMail"/></EntityType>
+			<EntityType Name="ZI_PM_564_GIR_MATERIAL_VHType" sap:label="PM - 564 - Goods Issue Report - Material # - Value Help" sap:content-version="1">
+				<Key><PropertyRef Name="matnr"/></Key><Property Name="matnr" Type="Edm.String" Nullable="false" MaxLength="40" sap:display-format="UpperCase" sap:text="maktx"
+					sap:label="Material" sap:quickinfo="Material Number"/><Property Name="maktx" Type="Edm.String" MaxLength="40" sap:label="Material Description" sap:quickinfo="Material description"/></EntityType>
+			<EntityType Name="ZI_PM_564_GIR_MO_VHType" sap:label="PM - 564 - Goods Issue Report - Main.Ord - Value Help" sap:content-version="1">
+				<Key><PropertyRef Name="equnr"/></Key><Property Name="equnr" Type="Edm.String" Nullable="false" MaxLength="18" sap:display-format="UpperCase" sap:text="eqktx"
+					sap:label="Equipment Number"/><Property Name="eqktx" Type="Edm.String" MaxLength="40" sap:label="Description" sap:quickinfo="Description of technical object"/></EntityType>
+			<EntityType Name="ZI_PM_564_GIR_ORDER_VHType" sap:label="PM - 564 - Goods Issue Report - Order # - Value Help" sap:content-version="1">
+				<Key><PropertyRef Name="aufnr"/></Key><Property Name="aufnr" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:text="ktext" sap:label="Order"
+					sap:quickinfo="Order Number"/><Property Name="ktext" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Order Description"/></EntityType>
+			<EntityType Name="ZI_PM_564_GIR_PLANT_VHType" sap:label="PM - 564 - Goods Issue Report - Plant # - Value Help" sap:content-version="1">
+				<Key><PropertyRef Name="werks"/></Key><Property Name="werks" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="name" sap:label="Plant"/><Property Name="name" Type="Edm.String" MaxLength="30" sap:label="Name"/></EntityType>
+			<Association Name="assoc_B710B6592FFFC589A4D833A1F7A409EA" sap:content-version="1"><End Type="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type" Multiplicity="1" Role="FromRole_assoc_B710B6592FFFC589A4D833A1F7A409EA"/><End Type="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR_MATERIAL_VHType" Multiplicity="1" Role="ToRole_assoc_B710B6592FFFC589A4D833A1F7A409EA"/></Association>
+			<Association Name="assoc_CBCCD646E90BCB6844E4D87178AA92B9" sap:content-version="1"><End Type="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type" Multiplicity="1" Role="FromRole_assoc_CBCCD646E90BCB6844E4D87178AA92B9"/><End Type="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR_ORDER_VHType" Multiplicity="1" Role="ToRole_assoc_CBCCD646E90BCB6844E4D87178AA92B9"/></Association>
+			<Association Name="assoc_FBBD5ABC5C7B68AB2947DDBCA5B75994" sap:content-version="1"><End Type="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type" Multiplicity="1" Role="FromRole_assoc_FBBD5ABC5C7B68AB2947DDBCA5B75994"/><End Type="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR4Type" Multiplicity="1" Role="ToRole_assoc_FBBD5ABC5C7B68AB2947DDBCA5B75994"/></Association>
+			<Association Name="assoc_7F020A48CBBE2CE6B17E2F1D55FF15EC" sap:content-version="1"><End Type="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type" Multiplicity="1" Role="FromRole_assoc_7F020A48CBBE2CE6B17E2F1D55FF15EC"/><End Type="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR4Type" Multiplicity="1" Role="ToRole_assoc_7F020A48CBBE2CE6B17E2F1D55FF15EC"/></Association>
+			<Association Name="assoc_6B20A38DBFCBA284AFEB4DD38EB583E9" sap:content-version="1"><End Type="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type" Multiplicity="1" Role="FromRole_assoc_6B20A38DBFCBA284AFEB4DD38EB583E9"/><End Type="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR_PLANT_VHType" Multiplicity="1" Role="ToRole_assoc_6B20A38DBFCBA284AFEB4DD38EB583E9"/></Association>
+			<Association Name="assoc_DD94383D85A7FD05147EC6BA438F3D21" sap:content-version="1"><End Type="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type" Multiplicity="1" Role="FromRole_assoc_DD94383D85A7FD05147EC6BA438F3D21"/><End Type="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR_MO_VHType" Multiplicity="1" Role="ToRole_assoc_DD94383D85A7FD05147EC6BA438F3D21"/></Association>
+			<EntityContainer Name="ZC_PM_564_GIR3_CDS_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx"><EntitySet Name="ZC_PM_564_GIR3" EntityType="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:requires-filter="true" sap:content-version="1"/><EntitySet Name="ZI_PM_564_GIR4" EntityType="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR4Type" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:content-version="1"/><EntitySet Name="ZI_PM_564_GIR_MATERIAL_VH" EntityType="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR_MATERIAL_VHType" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZI_PM_564_GIR_MO_VH" EntityType="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR_MO_VHType" sap:creatable="false" sap:updatable="false"
+				sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZI_PM_564_GIR_ORDER_VH" EntityType="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR_ORDER_VHType" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/><EntitySet Name="ZI_PM_564_GIR_PLANT_VH" EntityType="ZC_PM_564_GIR3_CDS.ZI_PM_564_GIR_PLANT_VHType" sap:creatable="false"
+				sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+				<AssociationSet Name="assoc_CBCCD646E90BCB6844E4D87178AA92B9" Association="ZC_PM_564_GIR3_CDS.assoc_CBCCD646E90BCB6844E4D87178AA92B9"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZC_PM_564_GIR3" Role="FromRole_assoc_CBCCD646E90BCB6844E4D87178AA92B9"/><End EntitySet="ZI_PM_564_GIR_ORDER_VH" Role="ToRole_assoc_CBCCD646E90BCB6844E4D87178AA92B9"/></AssociationSet>
+				<AssociationSet Name="assoc_B710B6592FFFC589A4D833A1F7A409EA" Association="ZC_PM_564_GIR3_CDS.assoc_B710B6592FFFC589A4D833A1F7A409EA"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZC_PM_564_GIR3" Role="FromRole_assoc_B710B6592FFFC589A4D833A1F7A409EA"/><End EntitySet="ZI_PM_564_GIR_MATERIAL_VH" Role="ToRole_assoc_B710B6592FFFC589A4D833A1F7A409EA"/></AssociationSet>
+				<AssociationSet Name="assoc_6B20A38DBFCBA284AFEB4DD38EB583E9" Association="ZC_PM_564_GIR3_CDS.assoc_6B20A38DBFCBA284AFEB4DD38EB583E9"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZC_PM_564_GIR3" Role="FromRole_assoc_6B20A38DBFCBA284AFEB4DD38EB583E9"/><End EntitySet="ZI_PM_564_GIR_PLANT_VH" Role="ToRole_assoc_6B20A38DBFCBA284AFEB4DD38EB583E9"/></AssociationSet>
+				<AssociationSet Name="assoc_DD94383D85A7FD05147EC6BA438F3D21" Association="ZC_PM_564_GIR3_CDS.assoc_DD94383D85A7FD05147EC6BA438F3D21"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZC_PM_564_GIR3" Role="FromRole_assoc_DD94383D85A7FD05147EC6BA438F3D21"/><End EntitySet="ZI_PM_564_GIR_MO_VH" Role="ToRole_assoc_DD94383D85A7FD05147EC6BA438F3D21"/></AssociationSet>
+				<AssociationSet Name="assoc_FBBD5ABC5C7B68AB2947DDBCA5B75994" Association="ZC_PM_564_GIR3_CDS.assoc_FBBD5ABC5C7B68AB2947DDBCA5B75994"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZC_PM_564_GIR3" Role="FromRole_assoc_FBBD5ABC5C7B68AB2947DDBCA5B75994"/><End EntitySet="ZI_PM_564_GIR4" Role="ToRole_assoc_FBBD5ABC5C7B68AB2947DDBCA5B75994"/></AssociationSet>
+				<AssociationSet Name="assoc_7F020A48CBBE2CE6B17E2F1D55FF15EC" Association="ZC_PM_564_GIR3_CDS.assoc_7F020A48CBBE2CE6B17E2F1D55FF15EC"
+					sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"><End EntitySet="ZC_PM_564_GIR3" Role="FromRole_assoc_7F020A48CBBE2CE6B17E2F1D55FF15EC"/><End EntitySet="ZI_PM_564_GIR4" Role="ToRole_assoc_7F020A48CBBE2CE6B17E2F1D55FF15EC"/></AssociationSet>
+			</EntityContainer>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type/plant">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="PM - 564 - Goods Issue Report - Plant # - Value Help"/><PropertyValue Property="CollectionPath" String="ZI_PM_564_GIR_PLANT_VH"/><PropertyValue Property="SearchSupported" Bool="true"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="plant"/><PropertyValue Property="ValueListProperty" String="werks"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="name"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type/orderNumber">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="PM - 564 - Goods Issue Report - Order # - Value Help"/><PropertyValue Property="CollectionPath" String="ZI_PM_564_GIR_ORDER_VH"/><PropertyValue Property="SearchSupported" Bool="true"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="orderNumber"/><PropertyValue Property="ValueListProperty" String="aufnr"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="ktext"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type/equipmentNumber">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="PM - 564 - Goods Issue Report - Main.Ord - Value Help"/><PropertyValue Property="CollectionPath" String="ZI_PM_564_GIR_MO_VH"/><PropertyValue Property="SearchSupported" Bool="true"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="equipmentNumber"/><PropertyValue Property="ValueListProperty" String="equnr"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="eqktx"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type/material">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="PM - 564 - Goods Issue Report - Material # - Value Help"/><PropertyValue Property="CollectionPath" String="ZI_PM_564_GIR_MATERIAL_VH"/><PropertyValue Property="SearchSupported" Bool="true"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="material"/><PropertyValue Property="ValueListProperty" String="matnr"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="maktx"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type/personIssuedFullName">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="PM - 564 - Goods Issue Report"/><PropertyValue Property="CollectionPath" String="ZI_PM_564_GIR4"/><PropertyValue Property="SearchSupported" Bool="false"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="personIssuedFullName"/><PropertyValue Property="ValueListProperty" String="fullName"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="bname"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="persnumber"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="addrnumber"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="firstname"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="lastname"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="email"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations>
+			<Annotations xmlns="http://docs.oasis-open.org/odata/ns/edm" Target="ZC_PM_564_GIR3_CDS.ZC_PM_564_GIR3Type/personReturnedFullName">
+				<Annotation Term="Common.ValueList">
+					<Record><PropertyValue Property="Label" String="PM - 564 - Goods Issue Report"/><PropertyValue Property="CollectionPath" String="ZI_PM_564_GIR4"/><PropertyValue Property="SearchSupported" Bool="false"/>
+						<PropertyValue Property="Parameters">
+							<Collection>
+								<Record Type="Common.ValueListParameterInOut"><PropertyValue Property="LocalDataProperty" PropertyPath="personReturnedFullName"/><PropertyValue Property="ValueListProperty" String="fullName"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="bname"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="persnumber"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="addrnumber"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="firstname"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="lastname"/></Record>
+								<Record Type="Common.ValueListParameterDisplayOnly"><PropertyValue Property="ValueListProperty" String="email"/></Record>
+							</Collection>
+						</PropertyValue>
+					</Record>
+				</Annotation>
+			</Annotations><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="self" href="./sap/ZC_PM_564_GIR3_CDS/$metadata"/><atom:link xmlns:atom="http://www.w3.org/2005/Atom" rel="latest-version" href="./sap/ZC_PM_564_GIR3_CDS/$metadata"/></Schema>
+	</edmx:DataServices>
+</edmx:Edmx>
